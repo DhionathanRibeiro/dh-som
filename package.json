@@ -1,0 +1,50 @@
+{
+  "name": "som-dh",
+  "productName": "DH Som",
+  "version": "1.3.1",
+  "description": "Mesa de som do Windows: volume de cada app e troca rápida da saída de áudio.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "audio": "native\\build.cmd",
+    "dist": "electron-builder --win portable"
+  },
+  "author": "Dhionathan Ribeiro",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron@38.8.6": true
+  },
+  "build": {
+    "copyright": "© 2026 Dhionathan Ribeiro",
+    "appId": "com.dhionathan.som",
+    "productName": "DH Som",
+    "executableName": "DH Som",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/dh-som-audio.exe",
+        "to": "dh-som-audio.exe"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Instalar DH Som ${version}.${ext}"
+    }
+  }
+}

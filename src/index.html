@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>DH Som</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra de cima, como a do Apple Music: controles, "visor" com a música e volume -->
+  <header class="top drag">
+    <div class="transport">
+      <button class="tb" id="bPrev" title="Anterior"></button>
+      <button class="tb play" id="bPlay" title="Tocar / pausar"></button>
+      <button class="tb" id="bNext" title="Próxima"></button>
+    </div>
+    <div class="lcd" id="lcd">
+      <div class="lcd-art" id="lcdArt"></div>
+      <div class="lcd-text">
+        <div class="lcd-title" id="lcdTitle"></div>
+        <div class="lcd-sub" id="lcdSub"></div>
+      </div>
+      <div class="lcd-bar" id="lcdBar"><i></i></div>
+    </div>
+    <div class="right">
+      <button class="tb sm" id="bMute" title="Silenciar"></button>
+      <div class="hs master" id="masterVol"><div class="hs-fill"></div><div class="hs-knob"></div></div>
+      <button class="tb sm" id="bOutputs" title="Saída de áudio"></button>
+      <button class="tb sm" id="btnMore" title="Mais opções"></button>
+    </div>
+  </header>
+
+  <main class="content" id="content">
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-art" id="heroArt"></div>
+      <div class="hero-text">
+        <div class="eyebrow" id="heroEyebrow">Tocando agora</div>
+        <h1 id="heroTitle"></h1>
+        <div class="hero-artist" id="heroArtist"></div>
+        <div class="hero-src" id="heroSrc"></div>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2>Saídas</h2>
+      <span class="hint" id="hint"></span>
+    </div>
+    <section class="cards" id="outputs"></section>
+
+    <div class="sec-head">
+      <h2>Apps</h2>
+      <span class="hint" id="appCount"></span>
+    </div>
+    <section class="tracks" id="apps"></section>
+  </main>
+
+  <div class="menu" id="menu" hidden></div>
+
+  <div class="modal-back" id="keysModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Atalhos para trocar a saída</h3>
+        <button class="tb sm" id="keysClose" title="Fechar"></button>
+      </div>
+      <p class="note">Funcionam em qualquer tela, até dentro de jogos. Clique em <b>+</b> e aperte a combinação que quiser.</p>
+      <div class="keys-row"><span class="keys-label">Próxima saída</span><div class="chips" data-action="next"></div></div>
+      <div class="keys-row"><span class="keys-label">Saída anterior</span><div class="chips" data-action="prev"></div></div>
+      <p class="note warn" id="keysWarn" hidden></p>
+      <div class="modal-actions">
+        <button class="soft-btn" id="keysReset">Voltar ao padrão</button>
+        <button class="primary-btn" id="keysDone">Pronto</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

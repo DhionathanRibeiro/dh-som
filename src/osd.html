@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+    body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; user-select: none; }
+    .card {
+      display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 22px 0 14px; border-radius: 28px; max-width: 320px;
+      background: rgba(255, 255, 255, .94); color: #1d1d1f;
+      border: 1px solid rgba(0, 0, 0, .06); box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+      opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .18s, transform .22s cubic-bezier(.2, .9, .3, 1.2);
+    }
+    body.dark .card { background: rgba(38, 38, 44, .94); color: #f5f5f7; border-color: rgba(255, 255, 255, .1); }
+    .card.on { opacity: 1; transform: none; }
+    .badge { width: 34px; height: 34px; border-radius: 17px; display: grid; place-items: center; background: #0a84ff; color: #fff; flex: none; }
+    .txt { min-width: 0; }
+    .sub { font-size: 11px; opacity: .6; }
+    .name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+</head>
+<body>
+  <div class="card" id="card"><span class="badge" id="badge"></span><div class="txt"><div class="sub" id="sub"></div><div class="name" id="name"></div></div></div>
+  <script src="icons.js"></script>
+  <script>
+    const card = document.getElementById('card');
+    som.onOsd(({ device, single, dark }) => {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('badge').innerHTML = deviceIcon(device, 18);
+      document.getElementById('sub').textContent = single ? 'Só esta saída está disponível' : 'Saída de áudio';
+      document.getElementById('name').textContent = device.desc || device.name;
+      card.classList.add('on');
+    });
+    som.onOsdHide(() => { card.classList.remove('on'); setTimeout(() => { if (!card.classList.contains('on')) som.osdHidden(); }, 250); });
+  </script>
+</body>
+</html>

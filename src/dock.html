@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>DH Som</title>
+  <link rel="stylesheet" href="dock.css">
+</head>
+<body>
+  <!-- Abinha escondida no topo: aparece com o mouse lá em cima e vira o painel quando você clica ou puxa -->
+  <div class="island" id="island">
+    <div class="tooth" id="tooth"><span class="bars"><i></i><i></i><i></i></span></div>
+
+    <div class="panel" id="panel">
+      <div class="np">
+        <div class="art" id="art"></div>
+        <div class="meta">
+          <div class="title" id="title"></div>
+          <div class="artist" id="artist"></div>
+          <button class="badge" id="badge"></button>
+        </div>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <span class="t" id="tPos">0:00</span>
+        <div class="hs seek" id="seek"><div class="hs-fill"></div><div class="hs-knob"></div></div>
+        <span class="t" id="tLeft">-0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="cb" id="bMute" title="Silenciar"></button>
+        <button class="cb" id="bMore" title="Abrir a mesa de som completa"></button>
+        <span class="grow"></span>
+        <button class="cb big" id="bPrev" title="Anterior"></button>
+        <button class="cb huge" id="bPlay" title="Tocar / pausar"></button>
+        <button class="cb big" id="bNext" title="Próxima"></button>
+        <span class="grow"></span>
+        <button class="cb" id="bOutputs" title="Saída de áudio"></button>
+        <button class="cb" id="bMixer" title="Volume de cada app"></button>
+      </div>
+
+      <div class="volume">
+        <span class="vi" id="vLow"></span>
+        <div class="hs" id="vol"><div class="hs-fill"></div><div class="hs-knob"></div></div>
+        <span class="vi" id="vHigh"></span>
+      </div>
+
+      <div class="drawer" id="drawer"></div>
+    </div>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="dock.js"></script>
+</body>
+</html>
