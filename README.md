@@ -1,16 +1,47 @@
+<p align="center"><img src="docs/capa.png" alt="DH Som"></p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>⬇ Baixar a última versão</b></a> ·
+  <a href="#como-instalar">Como instalar</a> ·
+  <a href="#como-usar">Como usar</a> ·
+  <a href="#licença-gratuito-proibida-a-venda">Licença</a>
+</p>
+
 # DH Som
 
-Mesa de som para Windows: volume de cada app e troca rápida da saída de áudio.
+O volume de cada app, a saída de cada app e a música tocando, numa tela só.
 
-## O que faz
-- Volume separado para cada programa que está tocando som.
-- Escolhe a saída de cada app (ex.: jogo no headset, música na caixa).
-- Troca a saída padrão com atalho global (`Shift+Num+` / `Shift+Num−`, configurável no menu ⋯).
-- **Ilha no topo da tela**: leve o mouse à borda de cima para ver a música tocando, o volume geral e o volume por app.
-- Fica na bandeja e pode iniciar com o Windows.
+<p align="center"><img src="docs/destaque-1.png" alt="Cada app no seu volume e na sua saída"></p>
+<p align="center"><img src="docs/destaque-2.png" alt="A ilha no topo da tela"></p>
 
-## Instalar
-Baixe `Instalar DH Som.exe` em **Releases** e abra. O Windows pode mostrar "O Windows protegeu o computador" (o app não tem assinatura digital paga): clique em **Mais informações › Executar assim mesmo**.
+## Funções
+
+<p align="center"><img src="docs/funcoes.png" alt="Funções do DH Som"></p>
+
+- **Volume por app:** Spotify alto, Discord baixo, notificações no mudo. Cada um no seu nível.
+- **Saída por app:** Mande cada programa para um fone, caixa, monitor ou headset diferente.
+- **Troca rápida:** Shift + Num+ e Shift + Num− trocam a saída padrão de qualquer lugar.
+- **Tocando agora:** Capa, nome e controles da música do Spotify, YouTube e outros.
+- **Ilha no topo:** Um mini player escondido na borda de cima da tela.
+- **Leve:** Fica na bandeja e abre junto com o Windows.
+
+## Como instalar
+
+<p align="center"><img src="docs/instalar.png" alt="Como instalar"></p>
+
+1. **Baixe:** Em **Releases**, baixe **Instalar DH Som.exe**.
+2. **Abra:** Se o Windows avisar, clique em **Mais informações › Executar assim mesmo**.
+3. **Use:** Pronto. **Shift + Num±** troca a saída; a ilha fica na borda de cima.
+
+O Windows pode mostrar "O Windows protegeu o computador" porque o app não tem assinatura digital paga. É normal: clique em **Mais informações › Executar assim mesmo**.
+
+## Como usar
+
+- Abra pelo atalho ou pelo ícone na bandeja.
+- Em **Saídas**, clique num fone ou caixa para mandar o som do PC para ele.
+- Em **Apps**, arraste a barra para mudar o volume de cada programa e use o botão de saída para mandar aquele app para outro aparelho.
+- **Shift + Num+** / **Shift + Num−** trocam a saída de qualquer lugar (dá para mudar no menu ⋯).
+- Leve o mouse até a borda de cima da tela para abrir a **ilha**.
 
 ## Rodar pelo código
 Precisa do [Node.js](https://nodejs.org). O áudio é controlado por um ajudante em C# (`native/`), compilado com o .NET Framework que já vem no Windows.
